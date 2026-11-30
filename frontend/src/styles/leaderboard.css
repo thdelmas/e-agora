@@ -6,7 +6,8 @@
   letter-spacing: -0.02em;
 }
 .leaderboard h1 .crown { -webkit-text-fill-color: initial; }
-.stat {
+/* Scoped: the subject view's stat cards also use .stat. */
+.leaderboard .stat {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
