@@ -94,7 +94,7 @@ func (s *Store) SubjectWithRank(
 		       (SELECT count(*) FROM subjects o
 		        WHERE o.active AND ($2 OR o.died_at IS NULL)
 		          AND ($3 = '' OR o.continent @> ARRAY[$3])
-		          AND ($6 = '' OR o.country = $6)
+		          AND ($6 = '' OR o.country @> ARRAY[$6])
 		          AND o.global_views >= (SELECT fame_min FROM cutoff)
 		          AND (o.rating - 2 * o.rd) > (s.rating - 2 * s.rd)) + 1
 		FROM subjects s
